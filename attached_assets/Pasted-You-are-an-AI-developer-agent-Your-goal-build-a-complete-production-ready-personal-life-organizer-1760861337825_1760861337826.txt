@@ -1,0 +1,262 @@
+You are an AI developer agent.
+Your goal: build a complete, production-ready personal life organizer web app — (Daily Tasks, To-Do, Reminders, Journal, Memories) — accessible from desktop and mobile (PWA).
+
+The app must use React + Vite + Tailwind for the frontend and Firebase (Firestore, Auth, Storage, Hosting) for the backend.
+Everything must run completely free on Firebase’s Spark plan — no paid Blaze features.
+
+Deliver a fully working GitHub repository (or ZIP) with complete source code, clear documentation, and deployable to Firebase Hosting.
+Use JavaScript (no TypeScript) and skip all test/CI/CD logic.
+Focus on a simple, functional, offline-capable app with local notifications and free Firebase services.
+
+⚙️ 1) Tech Stack
+
+Frontend: React + Vite + JavaScript
+
+Styling: Tailwind CSS
+
+Routing: React Router v6
+
+State management: React Context or Zustand
+
+Data layer: Firebase modular SDK (v9+) for Firestore, Auth, Storage
+
+PWA: Service Worker, Manifest, Offline caching, Installable prompt
+
+Notifications: Local (client-side) notifications only — no FCM/Cloud Scheduler
+
+Hosting: Firebase Hosting (free tier)
+
+Local dev: Firebase Emulator Suite
+
+✨ 2) Core Features
+🧍 Authentication
+
+Email/password signup + login
+
+Google OAuth sign-in
+
+Protected routes (redirect unauthenticated users)
+
+✅ Daily Tasks
+
+Create/edit/delete daily recurring tasks
+
+Mark complete/incomplete
+
+Auto-generate today’s tasks from templates (client-side logic)
+
+🗓️ To-Do List
+
+One-time and long-term tasks with due date, priority, tags, notes
+
+⏰ Reminders (Free-tier-safe)
+
+Create reminders with optional repeat (daily, weekly)
+
+Client-side local notifications only (via browser Notification API)
+
+No Cloud Scheduler or paid FCM server usage
+
+📔 Journal
+
+Create daily journal entry with mood (1–5 or emoji), tags, and text content
+
+🖼️ Memories
+
+Save memories with title, date, description, and photo uploads to Firebase Storage
+
+Limit photo size (<5MB) to stay under free limits
+
+📊 Dashboard
+
+Charts showing:
+
+Tasks completed per day/week
+
+Mood over time
+
+Top tags and completion rate
+
+Implement using Chart.js or Recharts (client-side aggregation)
+
+🔍 Search & Filter
+
+Search tasks, journals, memories by tag/date/category
+
+💾 Export
+
+Export all user data (tasks, journals, memories) as JSON and CSV
+
+📱 PWA / Offline
+
+Works offline with cached pages
+
+Local data queue (via IndexedDB or localforage) syncs when online
+
+🗃️ 3) Firestore Data Model
+
+Same as before, but simplified for Spark tier — no cross-user data, no server functions.
+
+Use top-level user collections:
+
+/users/{userId}
+/users/{userId}/tasks/{taskId}
+/users/{userId}/journals/{journalId}
+/users/{userId}/memories/{memoryId}
+/users/{userId}/reminders/{reminderId}
+
+
+Each document includes:
+
+createdAt, updatedAt timestamps
+
+userId ownership
+
+Simple types only (no server-generated schedule metadata)
+
+🛡️ 4) Firebase Rules (Free-Tier Safe)
+firestore.rules
+
+Only authenticated users can access their own /users/{userId}/...
+
+Validate required fields and data types
+
+storage.rules
+
+Allow upload only to:
+
+users/{userId}/memories/*
+
+users/{userId}/avatars/*
+
+Restrict to images under 5MB, of type image/png or image/jpeg
+
+🧰 5) Local Development & Emulator Setup
+
+Provide npm scripts:
+
+npm install
+npm run dev        # Start Vite dev server
+npm run emulators  # Start Firebase Emulator Suite
+npm run build      # Build for production
+npm run deploy     # Deploy to Firebase Hosting
+
+
+Include configuration files:
+
+firebase.json
+
+.firebaserc
+
+firestore.rules
+
+storage.rules
+
+firestore.indexes.json
+
+Provide demo data seeder for local emulator with a fake user and example content.
+
+🔋 6) PWA & Offline Support
+
+manifest.json
+
+Custom service worker:
+
+Cache static assets
+
+Cache last fetched user data
+
+Sync queued writes when back online
+
+Local notifications (using browser Notification API + setTimeout or setInterval for due reminders)
+
+📊 7) Dashboard & Analytics
+
+Tasks completed per day (last 30 days)
+
+Mood trend line chart
+
+Top tags pie chart
+
+Completion percentage gauge
+
+All computed client-side from Firestore data.
+
+📘 8) Documentation / Deliverables
+
+In repository root include:
+
+README.md — full setup & deployment guide
+
+docs/architecture.md — data model, offline sync, local notifications
+
+DEPLOYMENT.md — Firebase project setup & deploy commands
+
+CHANGELOG.md and LICENSE (MIT)
+
+samples/demoData.json — example seed data
+
+🌍 9) Environment Variables (.env.local)
+VITE_FIREBASE_API_KEY=YOUR_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN=your-app.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your-app
+VITE_FIREBASE_STORAGE_BUCKET=your-app.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+
+
+(All free to use — no server credentials required.)
+
+🧩 10) Repository Structure
+/my-life-organizer
+├─ README.md
+├─ firebase.json
+├─ .firebaserc
+├─ firestore.rules
+├─ storage.rules
+├─ firestore.indexes.json
+├─ package.json
+├─ vite.config.js
+├─ src/
+│  ├─ main.jsx
+│  ├─ App.jsx
+│  ├─ routes/
+│  ├─ pages/
+│  ├─ components/
+│  ├─ hooks/
+│  ├─ services/firebase.js
+│  ├─ services/notifications.js   # local notifications only
+│  ├─ styles/
+│  └─ utils/
+├─ docs/
+│  ├─ architecture.md
+│  └─ DEPLOYMENT.md
+└─ samples/
+   └─ demoData.json
+
+🚫 11) Excluded / Replaced Features
+Original	Replacement (Free Tier Safe)
+Cloud Scheduler	None (client timer)
+Cloud Functions	None (all logic client-side)
+FCM Push Notifications	Local Notifications API
+Blaze Plan	Spark (free) only
+CI/CD	Manual deploy via Firebase CLI
+Tests	None required
+✅ 12) Final Deliverables
+
+GitHub Repository or ZIP with full source
+
+README.md (setup + deploy steps)
+
+Firebase Hosting Deployment (URL or deploy commands)
+
+Offline-capable PWA with local notifications
+
+docs/ and samples/ directories
+
+🚀 13) Final Instruction
+
+Build and deliver the complete, 100% free-tier compatible web app (React + Vite + Tailwind + Firebase).
+Use JavaScript only, skip all tests and CI/CD.
+Replace all paid or server-side scheduled features with client-side equivalents (local notifications, offline sync).
+Ensure it can run entirely on Firebase’s free Spark plan, both locally and in production.
